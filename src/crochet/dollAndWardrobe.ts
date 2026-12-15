@@ -229,51 +229,80 @@ export function buildDoll(dollBaseId: DollBaseId = 'classic'): DollSprites {
     x.stroke();
   });
 
-  target.underwear = makeSprite([-160, -330, 160, 110], (x) => {
+  target.underwear = makeSprite([-160, -355, 160, 115], (x) => {
     const c = Y.cream;
-    blob(
-      x,
-      [
-        [-112, -268],
-        [-8, -286],
-        [-4, -232],
-        [-104, -216],
-      ],
-      { color: c, lw: 4, sb: 8, sy: 4 }
-    );
-    blob(
-      x,
-      [
-        [112, -268],
-        [8, -286],
-        [4, -232],
-        [104, -216],
-      ],
-      { color: c, lw: 4, sb: 8, sy: 4 }
-    );
-    stitchLine(x, -108, -250, 108, -250, c, 5);
-    stitchLine(x, -96, -274, -58, -330, c, 5);
-    stitchLine(x, 96, -274, 58, -330, c, 5);
-    const pp: Pt[] = [
-      [-114, -20],
-      [114, -20],
-      [100, 58],
-      [0, 88],
-      [-100, 58],
+    const maioPts: Pt[] = [
+      [-80, -326],
+      [-50, -326],
+      [-32, -278],
+      [0, -270],
+      [32, -278],
+      [50, -326],
+      [80, -326],
+      [96, -264],
+      [114, -240],
+      [100, -172],
+      [96, -120],
+      [113, -30],
+      [120, 26],
+      [100, 62],
+      [48, 72],
+      [0, 84],
+      [-48, 72],
+      [-100, 62],
+      [-120, 26],
+      [-113, -30],
+      [-96, -120],
+      [-100, -172],
+      [-114, -240],
+      [-96, -264],
     ];
-    blob(x, pp, { color: c, lw: 4.5, sb: 12, sy: 6, kind: 'sc' });
+    const maioPath = blob(x, maioPts, { color: c, lw: 4.5, sb: 14, sy: 7, kind: 'sc' });
+
+    // Subtle vertical crochet rib lines inside the one-piece maiô
+    x.save();
+    x.clip(maioPath);
+    x.strokeStyle = rgba(shade(c, -0.18), 0.35);
+    x.lineWidth = 3.5;
+    for (let i = -4; i <= 4; i++) {
+      x.beginPath();
+      x.moveTo(i * 26, -330);
+      x.lineTo(i * 24, 90);
+      x.stroke();
+    }
+    // Soft pastel waist sash band
+    x.fillStyle = rgba(Y.rose, 0.28);
+    x.fillRect(-130, -128, 260, 22);
+    x.restore();
+
+    // Gentle picot trim along neckline and leg hems
     picotEdge(
       x,
       [
-        [-114, -20],
-        [114, -20],
+        [-32, -278],
+        [0, -270],
+        [32, -278],
       ],
-      shade(c, -0.06),
-      20,
-      7
+      shade(Y.rose, 0.15),
+      14,
+      5
     );
-    crochetFlower(x, 0, -16, 17, Y.beige, Y.rose, 5);
-    fuzzEdge(x, pp, c, 26);
+    picotEdge(
+      x,
+      [
+        [-100, 62],
+        [-48, 72],
+        [0, 84],
+        [48, 72],
+        [100, 62],
+      ],
+      shade(c, -0.05),
+      18,
+      6
+    );
+    stitchLine(x, -96, -118, 96, -118, shade(Y.rose, 0.1), 4);
+    crochetFlower(x, 0, -208, 19, Y.beige, Y.rose, 5);
+    fuzzEdge(x, maioPts, c, 32);
   });
 
   target.arm = makeSprite([-70, -50, 70, 340], (x) => {
