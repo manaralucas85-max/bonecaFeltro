@@ -1,0 +1,6 @@
+{
+  "name": "Crochet Doll Studio — YouTube Kids & Shorts",
+  "description": "Estúdio interativo de boneca de crochê amigurumi com exportação em 1920x1080 (YouTube Kids), 1080x1920 (Shorts) e gerador de thumbnails chamativas de alta taxa de cliques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
